@@ -322,8 +322,7 @@ $(function() {
         }
         if (!issue) {
             add_custom_line(custom_line_name, custom_line_css_class, custom_line_css_bg, custom_line_css_text);
-            add_custom_line_selector(custom_line_name, custom_line_css_class, custom_line_css_bg, custom_line_css_text);
-
+            
             $('#custom-line-name').removeClass('issue');
             $('#custom-line-css-bg').removeClass('issue');
             $('#custom-line-css-text').removeClass('issue');
