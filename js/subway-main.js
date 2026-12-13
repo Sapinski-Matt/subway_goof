@@ -296,7 +296,7 @@ $(function() {
         }
     });
     $("#custom-line-add").click(function() {
-        var custom_line_name = $("#custom-line-name").val().substring(0, 20);
+        var custom_line_name = $("#custom-line-name").val();
         var custom_line_css_bg = $("#custom-line-css-bg").val();
         var custom_line_css_text = $("#custom-line-css-text").val();
         var issue = false;
@@ -305,11 +305,7 @@ $(function() {
             $('#custom-line-error').text('Enter a name.');
             issue = true;
         }
-        if (find_line_by_name(custom_line_name) != null) {
-            $('#custom-line-name').addClass('issue');
-            $('#custom-line-error').text('Name already in use.');
-            issue = true;
-        }
+        
         if (!is_css_color(custom_line_css_bg)) {
             $('#custom-line-css-bg').addClass('issue');
             $('#custom-line-error').text('Use a valid hex color code.');
