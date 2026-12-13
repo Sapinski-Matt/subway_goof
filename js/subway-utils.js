@@ -178,10 +178,11 @@ function add_custom_line(custom_line_name, custom_line_css_class, custom_line_cs
     if (!line_group_exists) {
         M_line_groups.push(new LineGroup(custom_line_css_bg, [line.id]));
     }
+  add_custom_line_selector(unique_internal_name, custom_line_name, custom_line_css_class, custom_line_css_bg, custom_line_css_text);
 }
 
-function add_custom_line_selector(custom_line_name, custom_line_css_class, custom_line_css_bg, custom_line_css_text) {
-    $("#custom-lines").append('<div class="'+custom_line_css_class+' subway-clickable subway-imaginary" style="background-color: '+custom_line_css_bg+'; color: '+custom_line_css_text+'"><div class="height_fix"></div><div class="content">'+custom_line_name+'</div></div>');
+function add_custom_line_selector(unique_internal_name, custom_line_name, custom_line_css_class, custom_line_css_bg, custom_line_css_text) {
+    $("#custom-lines").append('<div class="'+custom_line_css_class+' subway-clickable subway-imaginary" style="background-color: '+custom_line_css_bg+'; color: '+custom_line_css_text +'" id="' + unique_internal_name + '"><div class="height_fix"></div><div class="content">'+custom_line_name+'</div></div>');
     $("#custom-lines").show();
 }
 
