@@ -165,17 +165,18 @@ function is_css_color(s) {
 }
 
 function add_custom_line(custom_line_name, custom_line_css_class, custom_line_css_bg, custom_line_css_text) {
+    var unique_internal_name = custom_line_name + '_' + Date.now();
     var line = new Line(custom_line_name, custom_line_name, custom_line_css_class, custom_line_css_bg, custom_line_css_text);
-    N_lines.push(line);
+    M_lines.push(line);
     var line_group_exists = false;
-    for (var i = 0; i < N_line_groups.length; i++) {
-        if (N_line_groups[i].name == custom_line_css_bg) {
-            N_line_groups[i].add_line(line.id);
+    for (var i = 0; i < M_line_groups.length; i++) {
+        if (M_line_groups[i].name == custom_line_css_bg) {
+            M_line_groups[i].add_line(line.id);
             line_group_exists = true;
         }
     }
     if (!line_group_exists) {
-        N_line_groups.push(new LineGroup(custom_line_css_bg, [line.id]));
+        M_line_groups.push(new LineGroup(custom_line_css_bg, [line.id]));
     }
 }
 
